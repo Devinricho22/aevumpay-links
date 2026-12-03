@@ -4,3 +4,10 @@ agent/payments-log.jsonl
 *.key
 wallet.json
 ui-test-payer.json
+scripts/cache/
+scripts/artifacts/
+cache/
+artifacts/
+demo/seg*.mp4
+demo/seg*.wav
+demo/concat.txt
