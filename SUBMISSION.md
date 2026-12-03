@@ -7,7 +7,7 @@ Ready-to-paste fields. Submit before **11 Dec 2026, 08:00 UTC (15:00 WIB)**.
 - **Tagline / one-liner:** Stablecoin payment links for merchants: the reference code rides in the amount's micro-digits, so a plain tUSD8 transfer on Aevum Testnet reconciles itself — no contract, no approval, wallet to wallet.
 - **GitHub repo:** https://github.com/Devinricho22/aevumpay-links
 - **Live demo:** https://devinricho22.github.io/aevumpay-links/
-- **Demo video:** PENDING-UPLOAD (local file `demo/aevumpay-demo.mp4` in this workspace + in the repo under `demo/`)
+- **Demo video:** https://www.youtube.com/watch?v=Jgw-_jlgBl8
 - **Contact (organizers only):** Telegram @devinricho22 · Backup: WhatsApp (number on file with parent — the Reactive Sentinel BUIDL used the same contact pair)
 
 ## Description (full)
