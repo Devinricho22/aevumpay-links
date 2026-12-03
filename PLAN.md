@@ -61,15 +61,29 @@ Safety rails in code: every script/page asserts chainId == 44005 before any tran
 - [x] Verify challenge + network facts from official sources (above)
 - [x] Probe live testnet read-only (chain ID, tUSD8 metadata, hub balances)
 - [x] Faucet attempt → captcha-gated → documented, fallback chosen
-- [ ] Static web app (index.html, pay.html, config.js, app logic) — vanilla JS + ethers v6 CDN
-- [ ] Agent cashier (Node + ethers v6)
-- [ ] Fork verification: fund payer+merchant on fork, pay a link end-to-end, agent detects + acknowledges, dashboard data verified; save transcript
-- [ ] Headless-browser check of both pages (zero JS errors)
-- [ ] GitHub repo `aevumpay-links` (public, MIT) + GitHub Pages
-- [ ] Demo video (~90 s, PIL frames with real fork-run data, Aria TTS) → demo/aevumpay-demo.mp4
-- [ ] SUBMISSION.md (ready-to-paste DoraHacks fields)
-- [ ] Final status in this file
+- [x] Static web app (index.html, pay.html, config.js, app logic) — vanilla JS + ethers v6 CDN
+- [x] Agent cashier (Node + ethers v6)
+- [x] Fork verification: fund payer+merchant on fork, pay a link end-to-end, agent detects + acknowledges, dashboard data verified; save transcript
+- [x] Headless-browser check of both pages (zero JS errors)
+- [x] GitHub repo `aevumpay-links` (public, MIT) + GitHub Pages
+- [x] Demo video (~90 s, PIL frames with real fork-run data, Aria TTS) → demo/aevumpay-demo.mp4
+- [x] SUBMISSION.md (ready-to-paste DoraHacks fields)
+- [x] Final status in this file
 
 ## Final status
 
-_(filled at the end of the build)_
+## Final status — BUILD COMPLETE (3 Dec 2026)
+
+- **App:** static web app in this repo (merchant link creator + on-chain dashboard, payer page with receipt verification), vanilla JS + ethers v6 CDN, zero approvals, chainId 44005 asserted everywhere.
+- **Agent:** `agent/cashier.js` — read-only watcher/acknowledger, JSONL log, refuses non-44005 chains.
+- **Verification:**
+  - Live testnet, read-only: chainId 44005 ✓, tUSD8 name/decimals/totalSupply ✓, hub balances 0/0 ✓.
+  - Local fork (real tUSD8 contract + state): full flow PASSED — link payment tx `0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999` (block 4726528, 25.004242 tUSD8), unmatched payment tx `0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8` (ref 7777), agent acknowledged + matched both correctly, balance delta exact (+35.012019). Transcript: `demo/transcript.txt`.
+  - Real UI (Playwright, wallet shim on the fork): merchant created a link, dashboard found + matched payments, payer connected on 44005 and paid through the page's own Pay button; receipt verified on-chain (tx `0x1eccb9390fd751ae25a4e96fba20be8f51acb53024df6d4e21e0d165d3586087`, block 4726533). Zero JS errors.
+  - Chain quirks found + handled: Aevum RPC caps `eth_getLogs` at 1000 blocks (code chunks at 900); Hardhat fork of chain 44005 needs Shanghai hardfork history pinned (in `scripts/hardhat.config.js`).
+- **Live testnet payment:** NOT run — funding blocker unchanged (captcha-gated web faucet; contract faucet can't bootstrap a 0-balance wallet; Discord faucet needs an account). One faucet claim by a human makes the identical code live.
+- **Repo:** https://github.com/Devinricho22/aevumpay-links (public, MIT) · **Pages:** https://devinricho22.github.io/aevumpay-links/ (HTTP 200 verified)
+- **Video:** `demo/aevumpay-demo.mp4`, 93.6 s, Aria narration, frames labelled "local fork verification", real run data only. NOT uploaded to YouTube (parent handles upload + DoraHacks submission).
+- **Submission copy:** `SUBMISSION.md` (track: Invoice Payments; video marked PENDING-UPLOAD).
+- **Parent must know:** (1) Demo Day 15 Dec 06:00 UTC is a LIVE video call for the top 5 — a top-5 finish needs Devin on that call; (2) if Devin (or anyone) makes one faucet claim to the hub address, a live-testnet payment can be run in minutes with the same code and the README/SUBMISSION updated before the 11 Dec deadline.
+
