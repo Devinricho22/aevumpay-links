@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AevumPay Links — Pay</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div>
+    <h1>AevumPay Links</h1>
+    <div class="sub">You received a payment link — pay in tUSD8 on Aevum Testnet</div>
+  </div>
+  <div class="netbadge" id="netBadge">chain <b>44005</b> · QDay Aevum Testnet</div>
+</header>
+
+<main>
+  <section class="card" style="max-width:640px;margin:0 auto">
+    <h2>Payment request</h2>
+    <p class="hint">Check the details, connect your wallet, and pay. The money moves directly
+    from your wallet to the merchant on QDay Aevum Testnet — this page never holds funds.</p>
+
+    <div class="small muted">You pay exactly</div>
+    <div class="bigamount" id="payableText">…</div>
+    <dl class="kv mt">
+      <dt>Amount due</dt><dd id="dueText">…</dd>
+      <dt>Reference</dt><dd id="refText">…</dd>
+      <dt>Memo</dt><dd id="memoText">…</dd>
+      <dt>Merchant</dt><dd class="mono" id="toText">…</dd>
+      <dt>Token</dt><dd>tUSD8 <span class="mono muted">0x456569838f1d43009A91ebA4263147Afd7233483</span></dd>
+      <dt>Network</dt><dd>QDay Aevum Testnet (chain 44005) · gas in tQDAY</dd>
+      <dt>Your balance</dt><dd id="balText">Connect a wallet to see your tUSD8 balance.</dd>
+    </dl>
+
+    <div class="row mt">
+      <button id="connectBtn" type="button">Connect wallet</button>
+      <button id="payBtn" type="button" disabled>Pay now</button>
+    </div>
+    <div class="small muted mt" id="walletState">No wallet connected.</div>
+
+    <div class="status mt" id="payStatus"></div>
+
+    <div id="receipt" style="display:none" class="mt">
+      <h2>Receipt</h2>
+      <dl class="kv">
+        <dt>Status</dt><dd><span class="pill ok">PAID &amp; VERIFIED ON-CHAIN</span></dd>
+        <dt>Transaction</dt><dd class="mono" id="rcTx"></dd>
+        <dt>From</dt><dd class="mono" id="rcFrom"></dd>
+        <dt>To</dt><dd class="mono" id="rcTo"></dd>
+        <dt>Amount</dt><dd id="rcAmt"></dd>
+        <dt>Explorer</dt><dd><a id="rcLink" href="#" target="_blank" rel="noopener">View on the Aevum explorer</a></dd>
+      </dl>
+    </div>
+
+    <div class="mt">
+      <h2>Already paid? Verify a transaction</h2>
+      <p class="hint">Paste a transaction hash and this page checks the receipt and the
+      tUSD8 Transfer event against this payment request.</p>
+      <div class="row">
+        <input id="verifyHash" placeholder="0x… transaction hash" style="flex:1">
+        <button class="secondary" id="verifyBtn" type="button">Verify</button>
+      </div>
+      <div class="status mt" id="verifyStatus"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  AevumPay Links · Built for the Aevum Builder Challenge #1 · Testnet only — test tokens have no value.
+</footer>
+
+<script src="pay.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "aevumpay-links",
+  "version": "1.0.0",
+  "description": "Stablecoin payment links for merchants \u2014 settled in tUSD8 on QDay Aevum Testnet (chain 44005). Aevum Builder Challenge #1 entry.",
+  "main": "index.js",
+  "scripts": {
+    "cashier": "node agent/cashier.js",
+    "fork-node": "hardhat node --config scripts/hardhat.config.js --port 8545",
+    "fork-verify": "node scripts/fork-verify.js",
+    "dev-server": "node scripts/dev-server.js 8077"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "hardhat": "^2.30.0",
+    "qrcode": "^1.5.3"
+  }
+}

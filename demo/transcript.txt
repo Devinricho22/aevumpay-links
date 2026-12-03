@@ -1,0 +1,26 @@
+=== AevumPay Links — fork verification ===
+Network: LOCAL FORK of QDay Aevum Testnet (Hardhat fork of https://rpc-test.qday.info)
+Nothing in this run touches the real testnet.
+
+[1] chainId == 44005 ✓ (fork head block 4726526)
+[2] hub key loads from wallet.json and derives the hub address ✓
+    merchant (hub): 0x688485685188d6A2982E52582D15eF1E7C0DcaC5
+[3] token at 0x456569838f1d43009A91ebA4263147Afd7233483: tUSD8 (tUSD8, 6 decimals) — the real tUSD8 contract state ✓
+    hub tUSD8 balance on fork before: 25.004242
+[4] scanning recent Transfer logs for a tUSD8 holder to impersonate (fork-only)…
+    holder found: 0x4551b2a3de4f43e6613e23edf798ab4fb0211564 with 298174.00 tUSD8 (real forked state)
+[5] payer (fresh throwaway, fork-only): 0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a
+    funded payer with 120.00 tUSD8 (funding tx 0x3fe4df68de8cb36c6cb3dd0ccaad371d4fac689405f2ba4afa6f15fc842c40f9) + 1 tQDAY gas, on the fork
+[6] payment link: pay.html?to=0x688485685188d6A2982E52582D15eF1E7C0DcaC5&pay=25004242&due=25000000&ref=4242&memo=Invoice%20%231042%20%E2%80%94%20logo%20design
+    payable amount: 25.004242 tUSD8 (due 25.00 + ref 4242 in the micro-digits)
+[7] starting agent cashier (follow mode) from block 4726527…
+[8] payer pays the link: transfer(0x688485685188d6A2982E52582D15eF1E7C0DcaC5, 25004242) …
+    payment tx: 0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999 (block 4726528, status 1)
+[9] second payment without an issued link: 10.007777 tUSD8 (ref 7777)…
+    payment tx: 0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8 (block 4726529, status 1)
+[10] waiting for the agent cashier to acknowledge both payments…
+    agent: ✅ PAID ref 4242 — 25.00 tUSD8 due, paid 25.004242 — from 0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a — memo "Invoice #1042 — logo design" — matched issued link — tx 0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999 (block 4726528)
+    agent: ✅ PAID ref 7777 — 10.00 tUSD8 due, paid 10.007777 — from 0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a — no matching issued link — tx 0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8 (block 4726529)
+[11] independent verification:
+    receipt + Transfer log match the link exactly: ✓
+    hub tUSD8 balance after: 60.016261 (delta 35.012019 = 25.004242 + 10.007777)

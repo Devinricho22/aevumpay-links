@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AevumPay Links — Merchant</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div>
+    <h1>AevumPay Links</h1>
+    <div class="sub">Stablecoin payment links for merchants — settled in tUSD8 on Aevum Testnet</div>
+  </div>
+  <div class="netbadge" id="netBadge">chain <b>44005</b> · QDay Aevum Testnet</div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1 · Create a payment link</h2>
+      <p class="hint">The link carries your address, the amount and a 4-digit reference code.
+      The code rides in the micro-digits of the amount (tUSD8 has 6 decimals), so a plain
+      ERC-20 transfer — no contract, no approval — reconciles itself on-chain.</p>
+
+      <label for="merchantAddr">Your merchant address (receives the tUSD8)</label>
+      <input id="merchantAddr" placeholder="0x…" autocomplete="off">
+      <div class="row mt">
+        <button class="secondary" id="useWalletBtn" type="button">Use connected wallet</button>
+        <span class="small muted" id="walletState">No wallet connected — you can still type an address.</span>
+      </div>
+
+      <label for="amount">Amount due (tUSD8, max 2 decimals)</label>
+      <input id="amount" inputmode="decimal" placeholder="25.00" autocomplete="off">
+
+      <label for="memo">Memo / what is this payment for?</label>
+      <input id="memo" placeholder="Invoice #1042 — logo design" maxlength="120" autocomplete="off">
+
+      <label for="refCode">Reference code (auto, editable)</label>
+      <input id="refCode" inputmode="numeric" maxlength="4" autocomplete="off">
+
+      <div class="row mt">
+        <button id="createBtn" type="button">Create payment link</button>
+      </div>
+
+      <div id="linkOut" style="display:none" class="mt">
+        <label>Payment link — send this to your customer</label>
+        <div class="mono" id="linkText"></div>
+        <div class="qrbox mt">
+          <canvas id="qrCanvas" width="168" height="168"></canvas>
+          <div>
+            <div class="small muted">Customer pays exactly</div>
+            <div class="bigamount" id="payableText"></div>
+            <div class="small muted" id="dueText"></div>
+            <div class="row mt">
+              <button class="secondary" id="copyBtn" type="button">Copy link</button>
+              <a id="openPay" href="#" target="_blank" rel="noopener"><button class="secondary" type="button">Open payer page</button></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="status mt" id="createStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Payments received</h2>
+      <p class="hint">Read straight from the chain: every incoming tUSD8 transfer to the merchant
+      address, with the reference decoded from the amount. Links you created on this device are
+      matched automatically. The agent cashier (<span class="mono">agent/cashier.js</span>) does
+      the same watch from a server and logs an acknowledgement for every payment.</p>
+      <div class="row">
+        <button id="scanBtn" type="button">Scan the chain</button>
+        <span class="small muted" id="scanState">Not scanned yet.</span>
+      </div>
+      <div class="mt" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>When (block)</th><th>From</th><th>Paid</th><th>Amount due</th><th>Ref</th><th>Match</th><th>Tx</th></tr></thead>
+          <tbody id="payRows"><tr><td colspan="7" class="muted">No payments loaded.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="status mt" id="scanStatus"></div>
+    </section>
+  </div>
+
+  <section class="card mt">
+    <h2>How it works</h2>
+    <p class="hint" style="margin-bottom:6px">
+      1. You create a link: merchant address + amount due + memo + reference code.<br>
+      2. Your customer opens it, connects a wallet on Aevum Testnet (chain 44005) and pays with one
+      plain <span class="mono">tUSD8.transfer()</span> — the exact amount includes the reference code
+      in its micro-digits (e.g. 25.00 due + ref 0042 → pays 25.004242 tUSD8).<br>
+      3. The payment is verified from the transaction receipt and the Transfer event; this dashboard
+      and the agent cashier decode the reference and match the payment to your link. No intermediary
+      ever holds the money — settlement is wallet-to-wallet on QDay Aevum Testnet.
+    </p>
+  </section>
+</main>
+
+<footer>
+  AevumPay Links · Built for the Aevum Builder Challenge #1 · Token: tUSD8
+  <span class="mono">0x456569838f1d43009A91ebA4263147Afd7233483</span> · Testnet only — test tokens have no value.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "environment": "local fork of QDay Aevum Testnet (chain 44005)",
+  "merchant": "0x688485685188d6A2982E52582D15eF1E7C0DcaC5",
+  "payer": "0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a",
+  "holder": "0x4551b2a3de4f43e6613e23edf798ab4fb0211564",
+  "dueMicro": 25000000,
+  "ref": 4242,
+  "memo": "Invoice #1042 — logo design",
+  "payableMicro": 25004242,
+  "payTx": "0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999",
+  "payBlock": 4726528,
+  "due2Micro": 10000000,
+  "ref2": 7777,
+  "payable2Micro": 10007777,
+  "payTx2": "0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8",
+  "payBlock2": 4726529,
+  "hubBalBefore": 25004242,
+  "hubBalAfter": 60016261,
+  "ackLines": [
+    "[cashier] ✅ PAID ref 4242 — 25.00 tUSD8 due, paid 25.004242 — from 0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a — memo \"Invoice #1042 — logo design\" — matched issued link — tx 0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999 (block 4726528)",
+    "[cashier] ✅ PAID ref 7777 — 10.00 tUSD8 due, paid 10.007777 — from 0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a — no matching issued link — tx 0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8 (block 4726529)"
+  ],
+  "cashierLogEntries": [
+    {
+      "type": "payment-acknowledged",
+      "merchant": "0x688485685188d6A2982E52582D15eF1E7C0DcaC5",
+      "from": "0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a",
+      "paidMicro": 25004242,
+      "paid": "25.004242",
+      "dueMicro": 25000000,
+      "due": "25.00",
+      "ref": 4242,
+      "refCode": "4242",
+      "matchedLink": true,
+      "memo": "Invoice #1042 — logo design",
+      "tx": "0xd45463000dd2cd1c4f98aa04a5ba0d8617561fb264c1631a0c8542e91baaa999",
+      "block": 4726528,
+      "at": "2026-12-03T00:11:55.380Z"
+    },
+    {
+      "type": "payment-acknowledged",
+      "merchant": "0x688485685188d6A2982E52582D15eF1E7C0DcaC5",
+      "from": "0x8498C22A5238A1550C9dBC57ec4098Fa4ce49C7a",
+      "paidMicro": 10007777,
+      "paid": "10.007777",
+      "dueMicro": 10000000,
+      "due": "10.00",
+      "ref": 7777,
+      "refCode": "7777",
+      "matchedLink": false,
+      "memo": "",
+      "tx": "0x17072ec1fa5994dd7cd681802c63e4776aafa9406c9ce8acd27b9dbfebdfb4d8",
+      "block": 4726529,
+      "at": "2026-12-03T00:11:55.388Z"
+    }
+  ]
+}
